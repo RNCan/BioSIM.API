@@ -90,8 +90,8 @@ for (f in rd_files)
 }
 
 #add additional_wiki
-readLines( "BioSIM.API.wiki/additional_wiki.md" )
-#home_lines <- c(home_lines, sprintf("| [[%s]] | %s |", page_name, fn_title));
+
+home_lines <- c(home_lines, readLines( "BioSIM.API.wiki/additional_wiki.md" ));
 
 
 # 5. Write Home.md and _Sidebar.md

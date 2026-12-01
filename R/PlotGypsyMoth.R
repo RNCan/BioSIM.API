@@ -19,7 +19,8 @@
 PlotGypsyMoth <- function(Loc=NULL, Year=NULL)
 {
 	today = Sys.Date();
-	curYear = as.numeric( as.numeric(format(today, "%Y")) );
+	curYear = as.numeric(format(today, "%Y"));
+	
 
 	if(is.null(Loc))
 	{
@@ -38,21 +39,18 @@ PlotGypsyMoth <- function(Loc=NULL, Year=NULL)
 
 	Data = BioSIMExecute(Loc, Year, Year, "Gypsy_Moth_Seasonality", Rep=Rep);
 	Data$Date = as.Date(sprintf("%d-%02d-%02d",Data$Year,Data$Month,Data$Day))
-	range(Data$Date)
-	summary(Data)
 
 	VARIABLES <- c("Eggs","L3","L5","Pupae","Adult");
 
 
-	test1 <- Data[,VARIABLES]>0.01 & Data[,VARIABLES]<0.99
-	test2 <- apply(test1, 1, function(x) {any(x)})
-	xLim = range(Data[test2,]$Date)
+	test1 <- Data[,VARIABLES]>0.01 & Data[,VARIABLES]<0.99;
+	test2 <- apply(test1, 1, function(x) {any(x)});
+	xLim = extendrange(range(Data[test2,]$Date));
 	Data = Data[Data$Date>xLim[1]&Data$Date<xLim[2],];
 	#compute ylim for all variables
 	yLim = range(Data[,VARIABLES])
 	yLim[2] = yLim[2]*1.1
 
-	Data = Data[Data$Name == "Ithaca",]
 
 	#define color
 	color1 <- rainbow(length(VARIABLES)+1, start=0.25, end=0.2);#Generate color

@@ -19,7 +19,7 @@
 PlotSpruceBudworm <- function(Loc=NULL, Year=NULL)
 {
 	today = Sys.Date();
-	curYear = as.numeric( as.numeric(format(today, "%Y")) );
+	curYear = as.numeric(format(today, "%Y"));
 
 	if(is.null(Loc))
 	{
@@ -45,24 +45,19 @@ PlotSpruceBudworm <- function(Loc=NULL, Year=NULL)
 
 	Params = BioSIMModelDefaultParameters("Spruce_Budworm_Biology");
 	Params$AdultLongevity = 12
-#	Params$ApplyMortality = 0
-#	Params$ApplyAdultMortality = 0
 
 
 	SBW = BioSIMExecute(Loc, Year, Year, "Spruce_Budworm_Biology", Params, Rep=Rep);
-
-
-
-	SBW$Date = as.Date(sprintf("%d-%02d-%02d",SBW$Year,SBW$Month,SBW$Day))
+	SBW$Date = as.Date(sprintf("%d-%02d-%02d",SBW$Year,SBW$Month,SBW$Day));
 
 	#compute xlim for all variables
-	test1 <- SBW[,VARIABLES]>0.01
-	test2 <- apply(test1, 1, function(x) {any(x)})
-	xLim = range(SBW[test2,]$Date)
+	test1 <- SBW[,VARIABLES]>0.01;
+	test2 <- apply(test1, 1, function(x) {any(x)});
+	xLim = extendrange(range(SBW[test2,]$Date));
 	SBW = SBW[SBW$Date>xLim[1]&SBW$Date<xLim[2],];
 	#compute ylim for all variables
-	yLim = range(SBW[,VARIABLES])
-	yLim[2] = yLim[2]*1.1
+	yLim = range(SBW[,VARIABLES]);
+	yLim[2] = yLim[2]*1.1;
 
 
 	#define color
@@ -89,8 +84,6 @@ PlotSpruceBudworm <- function(Loc=NULL, Year=NULL)
 	{
 		Lo <- aggregate(SBW[,VARIABLES[v]]~SBW$Date,FUN=function(x)quantile(x, 0.1));
 		Hi <- aggregate(SBW[,VARIABLES[v]]~SBW$Date,FUN=function(x)quantile(x, 0.9));
-		#plot(Lo[,1], Lo[,2])
-		#plot(Hi[,1], Hi[,2])
 		polygon(c(Hi[,1], rev(Lo[,1])), c(Hi[,2], rev(Lo[,2])), col=color2[v], border=NA, lwd=1, lty = 1);
 	}
 
