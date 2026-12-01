@@ -11,7 +11,7 @@
 #' @examples
 #' PlotGypsyMoth()
 #' 
-#' @importFrom grDevices adjustcolor rainbow
+#' @importFrom grDevices adjustcolor rainbow extendrange
 #' @importFrom graphics axis grid legend lines mtext par polygon
 #' @importFrom stats aggregate quantile
 #' @importFrom utils read.csv
