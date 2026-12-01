@@ -1,7 +1,7 @@
 Package: BioSIM.API
 Type: Package
 Title: Interface of the BioSIM API Weather Generators and Simulation Models
-Version: 0.1.2
+Version: 0.1.3
 Authors@R: 
      c(
     person("Remi", "Saint-Amant", email="remi.saint-amant@nrcan-rncan.gc.ca", role=c("aut", "cre"), comment = c(ORCID = "0000-0001-8911-938X")),

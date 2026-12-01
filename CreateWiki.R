@@ -89,6 +89,11 @@ for (f in rd_files)
 	sidebar_lines <- c(sidebar_lines, sprintf("- [[%s]]", page_name));
 }
 
+#add additional_wiki
+readLines( "BioSIM.API.wiki/additional_wiki.md" )
+#home_lines <- c(home_lines, sprintf("| [[%s]] | %s |", page_name, fn_title));
+
+
 # 5. Write Home.md and _Sidebar.md
 writeLines(home_lines, file.path(out_dir, "Home.md"));
 writeLines(sidebar_lines, file.path(out_dir, "_Sidebar.md"));
