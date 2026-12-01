@@ -9,13 +9,19 @@ setwd("E:/BioSIM_API/")
 devtools::document();
 # Build pdf from man sub directory and output it into docs
 devtools::build_manual(path = "docs");
+
+#create gihub wiki
+source("CreateWiki.R");
+
+
+
 # check that the package is valid
 devtools::check();
 
 
 
 # Output a binary package (.zip on Windows / .tgz on macOS) to a custom folder
-devtools::build(path = "builds/", binary = TRUE);
+# devtools::build(path = "builds/", binary = TRUE);
 
 
 # 1. Build the package locally (returns the path to the .tar.gz file)
@@ -30,12 +36,19 @@ pkg_version <- paste0("v",sub("^.*_(.*)\\.(tar\\.gz|zip|tgz)$", "\\1", basename(
 
 
 # 2. Create a new GitHub release (skip if the tag already exists)
-piggyback::pb_new_release(tag = pkg_version))
+suppressWarnings(
+  piggyback::pb_new_release(repo = "RNCan/BioSIM.API", tag = pkg_version)
+)
+
 
 # 3. Upload the built artifact to that release
-piggyback::pb_upload(file = pkg_path, tag = pkg_version)
+piggyback::pb_upload(file = pkg_path, repo = "RNCan/BioSIM.API", tag = pkg_version, overwrite = TRUE)
 
 
-#create gihub wiki
-source("CreateWiki.R");
+
+
+# Option B: Direct URL (for public repos, or with auth_token for private repos)
+remotes::install_url("https://github.com/RNCan/BioSIM.API/releases/tag/v0.1.2" )
+ 
+ auth_token = remotes:::github_pat()
 
