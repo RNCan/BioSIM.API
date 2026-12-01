@@ -1,0 +1,23 @@
+
+
+::Create pdf file
+set "PATH=C:\Users\Remi\AppData\Local\Programs\MiKTeX\miktex\bin\x64;%PATH%"
+"C:\Program Files\R\R-4.6.2\bin\x64\R.exe" CMD Rd2pdf -o /BioSIM.API.pdf .
+
+
+
+::Create mark
+# 1. Install Rd2md if you don't have it
+install.packages("Rd2md")
+
+# 2. Create an output folder for the Markdown files
+dir.create("wiki_docs", showWarnings = FALSE)
+
+# 3. Convert each .Rd file in man/ to a .md file
+rd_files <- list.files("E:\\BioSIM_API\\man", pattern = "\\.Rd$", full.names = TRUE)
+
+for (f in rd_files) 
+{
+  out_file <- file.path("E:\\BioSIM_API\\wiki_docs", sub("\\.Rd$", ".md", basename(f)))
+  Rd2md::Rd2markdown(rdfile = f, outfile = out_file)
+}

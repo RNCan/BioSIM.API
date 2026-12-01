@@ -1,0 +1,24 @@
+Package: BioSIM.API
+Type: Package
+Title: Interface of the BioSIM API Weather Generators and Simulation Models
+Version: 0.1.2
+Authors@R: 
+     c(
+    person("Remi", "Saint-Amant", email="remi.saint-amant@nrcan-rncan.gc.ca", role=c("aut", "cre"), comment = c(ORCID = "0000-0001-8911-938X")),
+    person("Mathieu", "Fortin", email = "mathieu.fortin.re@gmail.com", role = c("ctb"), comment = c(ORCID = "0000-0002-6436-2727")),
+    person(c("Alex", "M"), "Chubaty", email="achubaty@for-cast.ca", role=c("ctb"), comment = c(ORCID = "0000-0001-7146-8135")),
+    person("His Majesty the King in right of Canada", role=c("cph")))
+Description: Provides tools to run temperature-driven simulation models, 
+    generate regional weather forecasts, and analyze seasonal biology events 
+    using the BioSIM Web API.
+URL: https://github.com/RNCan/BioSim.API/wiki
+BugReports: https://github.com/RNCan/BioSIM.API/issues
+License: LGPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.1.0),
+         httr2, 
+		 jsonlite
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1
