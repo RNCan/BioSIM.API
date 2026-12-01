@@ -50,6 +50,7 @@ home_lines <- c(
   "",
   pkg_desc,
   "",
+  "The BioSIM.API package is meant to provide a interface to the BioSIM Web API that implements the [BioSIM application](https://cfs.nrcan.gc.ca/projects/133) developed by the Canadian Forest Service.",
   "---",
   "",
   "## Function Reference",

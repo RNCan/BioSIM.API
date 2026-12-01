@@ -15,6 +15,10 @@ system("R CMD Rd2pdf --force --no-preview -o docs/BioSIM_API_Manual.pdf .")
 #create gihub wiki
 source("CreateWiki.R");
 
+#commit BioSIM.API.wiki
+
+
+
 
 # check that the package is valid
 devtools::check();
