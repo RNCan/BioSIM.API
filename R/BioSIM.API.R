@@ -1,7 +1,8 @@
 #####################################################################
 # 
 # Version     Date	      Autor             Notes
-# 0.1.2       2026-11-28  Rémi Saint-Amant  Format as Package
+# 0.1.3       2026-12-01  Rémi Saint-Amant  Add help and wiki
+# 0.1.2       2026-11-28  Rémi Saint-Amant  as R Package
 # 0.1.1       2026-09-09  Rémi Saint-Amant  Creation
 
 
