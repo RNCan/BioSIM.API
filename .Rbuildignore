@@ -3,3 +3,9 @@
 ^\.positai$
 ^\.claude$
 ^LICENSE\.md$
+^builds$
+^docs$
+^BioSIM.API.wiki$
+^CreateWiki.R
+^SendToGitHub.R
+^CompilePackage.R

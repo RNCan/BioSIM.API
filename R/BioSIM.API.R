@@ -232,11 +232,11 @@ is_valid_RCP <- function(RCP, stopOnError=TRUE)
 #' @return NULL if valid, error message list otherwise.
 #' @examples
 #'
-#' is_valid_Source( "FromObservation" );#valid Source
-#' is_valid_Source( "FromSky", FALSE );#invalid Source
+#' is_valid_source( "FromObservation" );#valid Source
+#' is_valid_source( "FromSky", FALSE );#invalid Source
 #'
 #' @export
-is_valid_Source <- function(Source, stopOnError=TRUE)
+is_valid_source <- function(Source, stopOnError=TRUE)
 {
 	msg <- NULL;
  
@@ -473,7 +473,7 @@ BioSIMNormals <- function(Loc, Period='1991_2020', NbNN=4, CCModel='RCM4', RCP='
 BioSIMExecute <- function(Loc, From=NULL, To=NULL, ModelName='Climatic_Daily', Params=NULL, Source="FromObservation", Rep=1, RepModel=1, NbNN=4, CCModel=NULL, RCP=NULL )
 {
 	is_valid_location(Loc);
-	is_valid_Source(Source);
+	is_valid_source(Source);
 	is_valid_CCModel(CCModel);
 	is_valid_RCP(RCP);
 
